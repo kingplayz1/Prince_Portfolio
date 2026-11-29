@@ -54,6 +54,7 @@ export const SpeedTestPage: React.FC<SpeedTestPageProps> = ({
   const [isAutoSelectingServer, setIsAutoSelectingServer] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [speedUnit, setSpeedUnit] = useState<'Mbps' | 'MB/s' | 'Gbps'>('Mbps');
+  const [theme, setTheme] = useState<'dark'>();
   const [hideIp, setHideIp] = useState(false);
 
   // Live Metrics during active test
@@ -675,7 +676,7 @@ Tested at: ${new Date(latestResult.timestamp).toLocaleString()}`;
           </p>
         </div>
 
-        {/* Global Controls: Audio & Units */}
+        {/* Global Controls: Audio, Units & Theme Toggle */}
         <div className="flex items-center gap-3 font-mono text-xs">
           <button
             onClick={() => setSoundEnabled(!soundEnabled)}
@@ -708,6 +709,22 @@ Tested at: ${new Date(latestResult.timestamp).toLocaleString()}`;
               </button>
             ))}
           </div>
+
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+            className="relative inline-flex items-center rounded-full px-2.5 py-0.5 text-[9px] font-mono transition-colors cursor-pointer ${
+              theme === 'light'
+                ? 'bg-white/10 hover:bg-white/20 text-white'
+                : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200'
+            }"
+            title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          >
+            <span className="absolute -inset-0 rounded-full bg-neutral-300 opacity-20 transition-opacity duration-200" />
+            <span className="w-3 h-3 rounded-full bg-white transition-transform duration-200 ${
+              theme === 'light' ? 'translate-x-5' : 'translate-x-0'
+            }"></span>
+          </button>
         </div>
       </div>
 
@@ -1008,16 +1025,10 @@ Tested at: ${new Date(latestResult.timestamp).toLocaleString()}`;
                 <button
                   type="button"
                   onClick={handleStartTest}
-                  className="group relative flex flex-col items-center justify-center w-36 h-36 md:w-44 md:h-44 rounded-full bg-gradient-to-br from-[#1c1c28] to-[#111118] border-2 border-white/20 hover:border-[#38bdf8] transition-all duration-300 shadow-[0_0_30px_rgba(56,189,248,0.2)] hover:shadow-[0_0_50px_rgba(56,189,248,0.5)] cursor-pointer"
+                  className="flex-1 py-2.5 bg-gradient-to-r from-[#38bdf8] to-[#63b3ed] text-white font-medium rounded-lg transition-all hover:shadow-[0_0_25px_rgba(56,189,248,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <span className="absolute inset-0 rounded-full border border-[#38bdf8]/40 animate-ping pointer-events-none" />
-
-                  <span className="font-display text-4xl md:text-5xl font-black tracking-tighter text-white group-hover:text-[#38bdf8] transition-colors">
-                    {phase === 'complete' ? speedTestPage.againButtonText : speedTestPage.goButtonText}
-                  </span>
-                  <span className="text-[10px] font-mono tracking-widest text-[#94a3b8] uppercase mt-1 group-hover:text-white transition-colors">
-                    {phase === 'complete' ? 'Re-Test Network' : 'Start Speed Test'}
-                  </span>
+                  <span className="material-symbols-outlined text-[14px] mr-1">play_arrow</span>
+                  Start Speed Test
                 </button>
               ) : phase === 'server-select' ? (
                 /* Finding Closest Last-Mile Server */
@@ -1116,6 +1127,91 @@ Tested at: ${new Date(latestResult.timestamp).toLocaleString()}`;
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Simplified Speed Test Progress Display */}
+          {/* Speed Progress Bar Center */}
+          <div className="relative w-24 h-24 md:w-32 md:h-32 flex items-center justify-center mb-4">
+            <div className="w-full h-full rounded-full bg-[#0d0d16] border border-white/[0.08]">
+              <div
+                className={`h-full rounded-t-full ${
+                  phase === 'download'
+                    ? 'bg-gradient-to-b from-[#38bdf8] via-[#63b3ed] to-[#a5f3fc]'
+                  : phase === 'upload'
+                    ? 'bg-gradient-to-b from-[#c084fc] via-[#e9d8fd] to-[#f5d0fe]'
+                  : phase === 'complete'
+                    ? 'bg-gradient-to-b from-[#10b981] via-[#34d399] to-[#bbfu9b]'
+                  : 'bg-neutral-600'
+                }`}
+                style={{ width: `${Math.min(100, Math.max(4, Math.round(phaseProgress * 100)))}%` }}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(phaseProgress * 100)}
+              />
+            </div>
+            <span className="text-[10px] font-mono text-[#64748b]">{Math.round(phaseProgress * 100)}%</span>
+          </div>
+
+          {/* Center Readout */}
+          <div className="text-center">
+            <div className="font-mono text-sm text-[#7f8c8d] uppercase tracking-wider mb-1">
+              {phase === 'idle' ? 'Ready' : phase === 'complete' ? 'Complete' : phase}
+            </div>
+            <div className="font-display text-3xl md:text-5xl font-black tracking-tight text-white my-2 tabular-nums">
+              {formatSpeed(displaySpeed)}
+            </div>
+            <div className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#38bdf8]">
+              {speedUnit}
+            </div>
+            <div className="text-[9px] font-mono text-[#10b981] mt-1 bg-[#10b981]/10 px-2 py-0.5 rounded-full border border-[#10b981]/20">
+              STEADY STATE CALIBRATED
+            </div>
+          </div>
+
+          {/* Test Control Buttons */}
+          <div className="flex justify-center gap-3 mt-4">
+            {phase === 'idle' || phase === 'complete' ? (
+              <button
+                type="button"
+                onClick={handleStartTest}
+                className="flex-1 py-2.5 bg-gradient-to-r from-[#38bdf8] to-[#63b3ed] text-white font-medium rounded-lg transition-all hover:shadow-[0_0_25px_rgba(56,189,248,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={speedTestEngineInstance.getIsRunning()}
+                title="Start Speed Test"
+              >
+                <span className="material-symbols-outlined text-[14px] mr-1">play_arrow</span>
+                Start Speed Test
+              </button>
+            ) : phase === 'server-select' ? (
+              <button
+                onClick={handleCancelTest}
+                className="flex-1 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-full text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1"
+                title="Cancel server selection"
+              >
+                <span className="material-symbols-outlined text-[12px]">stop</span>
+                Cancel
+              </button>
+            ) : (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleCancelTest}
+                  className="py-1.5 px-3 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 rounded-lg text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1 disabled:opacity-50"
+                  title="Cancel test"
+                  disabled={phase === 'idle' || phase === 'complete'}
+                >
+                  <span className="material-symbols-outlined text-[12px]">stop</span>
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSinglePingProbe}
+                  disabled={phase !== 'idle' && phase !== 'complete'}
+                  className="py-1.5 px-3 bg-[#818cf8]/15 hover:bg-[#818cf8]/25 text-[#818cf8] border border-[#818cf8]/30 rounded-lg text-[10px] font-mono transition-colors cursor-pointer flex items-center gap-1 disabled:opacity-40"
+                  title="Core ping test"
+                >
+                  <span className="material-symbols-outlined text-[12px]">refresh</span>
+                  Ping Probe
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Real-time Oscilloscope Spline Graph */}
