@@ -1,9 +1,7 @@
-# Prince Bhakta Portfolio - Robots.txt
+# Robots.txt for Prince Bhakta (KingPlayz) Portfolio
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://princebhakta.dev/sitemap.xml
-
-# Host
-Host: https://princebhakta.dev
+# Host & Sitemap
+Host: https://princeportfolio-blush.vercel.app
+Sitemap: https://princeportfolio-blush.vercel.app/sitemap.xml

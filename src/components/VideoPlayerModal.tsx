@@ -36,7 +36,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
     <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl p-4 flex items-center justify-center">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
       <div
-        className="relative w-full max-w-4xl bg-[#141518] border border-white/10 rounded-2xl overflow-hidden shadow-2xl z-10 flex flex-col"
+        className="relative w-full max-w-4xl bg-[#101017] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl z-10 flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Video Canvas Stage */}
@@ -46,7 +46,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
             src={video.imageUrl}
             alt={video.imageAlt}
             className={`w-full h-full object-cover transition-opacity duration-500 ${
-              isPlaying ? 'opacity-80 contrast-125' : 'opacity-40 grayscale'
+              isPlaying ? 'opacity-85 contrast-110' : 'opacity-40 grayscale'
             }`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
@@ -74,20 +74,20 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 {isPlaying ? 'pause' : 'play_arrow'}
               </span>
             </button>
-            <span className="font-mono text-xs text-[#c4c0ff] tracking-widest uppercase bg-[#141518]/85 px-3 py-1 rounded backdrop-blur-sm border border-white/10">
-              LIVE BROADCAST // 4K 60FPS
+            <span className="font-mono text-xs text-[#c4c0ff] tracking-widest uppercase bg-black/85 px-3 py-1 rounded-lg backdrop-blur-sm border border-white/10">
+              Master Reel · 4K 60FPS
             </span>
           </div>
 
           {/* Time & Master badges */}
           <div className="absolute bottom-4 left-6 z-20 font-mono text-xs text-white flex items-center gap-2">
             <span>03:42</span>
-            <span className="text-[#6f737a]">/</span>
-            <span className="text-[#6f737a]">{video.duration}</span>
+            <span className="text-neutral-500">/</span>
+            <span className="text-neutral-400">{video.duration}</span>
           </div>
           <div className="absolute bottom-4 right-6 z-20 font-mono text-xs text-[#5ee151] flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#5ee151] animate-ping"></span>
-            <span>4K MASTER RENDER</span>
+            <span>4K PRORES MASTER</span>
           </div>
         </div>
 
@@ -99,7 +99,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
             setProgress(pct);
             onShowToast(`Scrubbed to ${Math.round(pct)}%`);
           }}
-          className="w-full bg-[#181a1f] h-2 cursor-pointer relative"
+          className="w-full bg-[#181824] h-2 cursor-pointer relative"
         >
           <div
             className="h-full bg-gradient-to-r from-[#c4c0ff] via-[#a2e7ff] to-[#5ee151] transition-all duration-150"
@@ -108,17 +108,17 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
         </div>
 
         {/* Modal Info Footer */}
-        <div className="p-4 md:p-6 bg-[#0e0e10] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="p-4 md:p-6 bg-[#08080a] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
-            <h4 className="font-display font-semibold uppercase text-white text-base">
+            <h4 className="font-display font-semibold text-white text-base">
               {video.title}
             </h4>
-            <p className="text-xs text-[#a5a7ad] mt-0.5">{video.description}</p>
+            <p className="text-xs text-neutral-400 mt-0.5">{video.description}</p>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={toggleAudio}
-              className="px-3 py-1.5 rounded-lg bg-[#181a1f] border border-white/10 hover:border-[#c4c0ff] text-xs font-mono uppercase text-white flex items-center gap-2 transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-lg bg-[#181824] border border-white/[0.08] hover:border-[#c4c0ff] text-xs font-mono uppercase text-white flex items-center gap-2 transition-colors cursor-pointer"
             >
               <span className="material-symbols-outlined text-sm text-[#5ee151]">
                 {isSpatialAudio ? 'volume_up' : 'volume_off'}
@@ -129,14 +129,14 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
               href="https://youtube.com/@KINGPLAYZ008"
               target="_blank"
               rel="noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-700/50 hover:bg-red-900/60 text-xs font-mono uppercase text-white flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 rounded-lg bg-red-950/40 border border-red-700/40 hover:bg-red-900/40 text-xs font-mono uppercase text-white flex items-center gap-1.5 transition-colors"
             >
               <span className="material-symbols-outlined text-sm text-red-400">smart_display</span>
-              <span>YouTube Channel</span>
+              <span>YouTube</span>
             </a>
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-lg bg-[#181a1f] hover:bg-white/10 flex items-center justify-center transition-colors text-white"
+              className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center transition-colors text-neutral-300 hover:text-white cursor-pointer"
             >
               <span className="material-symbols-outlined text-sm">close</span>
             </button>

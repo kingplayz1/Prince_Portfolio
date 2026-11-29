@@ -5,6 +5,14 @@
     --font-display: 'Plus Jakarta Sans', sans-serif;
     --font-body: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+
+    /* Blueprint Mode CSS Variables */
+    --blueprint-stroke: #38bdf8;
+    --blueprint-stroke-rgb: 56, 189, 248;
+    --blueprint-dash-opacity: 0.65;
+    --blueprint-grid-opacity: 0.09;
+    --blueprint-bg-tint: rgba(8, 20, 36, 0.45);
+    --blueprint-accent: #0ea5e9;
   }
 
   html, body {
@@ -65,4 +73,510 @@
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   vertical-align: middle;
+}
+
+/* Cursor Construction Engine Blueprint & Glass Animations */
+@keyframes wireframeDraw {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes glassAssemble {
+  0% {
+    backdrop-filter: blur(0px);
+    background-color: rgba(255, 255, 255, 0);
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  100% {
+    backdrop-filter: blur(20px);
+    background-color: rgba(16, 16, 23, 0.85);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@keyframes solderPulse {
+  0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+
+@keyframes finisherBeacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.6);
+    border-color: rgba(168, 85, 247, 0.9);
+  }
+  50% {
+    box-shadow: 0 0 25px 4px rgba(168, 85, 247, 0.4);
+    border-color: rgba(56, 189, 248, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.construction-wireframe-active:not(.fixed):not(.sticky):not(.absolute) {
+  position: relative;
+}
+
+.construction-wireframe-active::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px dashed rgba(56, 189, 248, 0.5);
+  pointer-events: none;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.construction-solder-point {
+  animation: solderPulse 1.2s ease-out infinite;
+}
+
+.construction-finisher-seal {
+  animation: finisherBeacon 2s ease-out;
+}
+
+@keyframes typewriterBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Ping Sonar & Packet Telemetry Keyframes */
+@keyframes sonarRipple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes packetForward {
+  0% {
+    left: 4%;
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    left: 96%;
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes packetReturn {
+  0% {
+    left: 96%;
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    left: 4%;
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
+
+.cursor-typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background-color: #34d399;
+  vertical-align: middle;
+  animation: typewriterBlink 0.8s infinite;
+}
+
+/* Kinetic character-by-character reveal */
+.construct-char {
+  display: inline-block;
+  transition: opacity 0.15s ease-out, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* SVG Energy Line glowing effect */
+.energy-line-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+/* =========================================================================
+   PROGRESSIVE LIVE CONSTRUCTION (WIREFRAME-TO-GLASS SYSTEM)
+   ========================================================================= */
+
+/* When intro sequence is actively building the website */
+body.devsys-constructing [data-construct="pending"] {
+  opacity: 0.2 !important;
+  filter: grayscale(100%);
+  pointer-events: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+body.devsys-constructing [data-construct="pending"] .construct-char {
+  opacity: 0 !important;
+  transform: translateY(8px) !important;
+}
+
+/* Prevent WebKit text-clip bounding box artifact when child chars are pending */
+body.devsys-constructing [data-construct="pending"] .bg-clip-text,
+body.devsys-constructing [data-construct="pending"] [class*="bg-clip-text"] {
+  opacity: 0 !important;
+}
+
+[data-construct="constructing"] .bg-clip-text,
+[data-construct="constructing"] [class*="bg-clip-text"],
+[data-construct="built"] .bg-clip-text,
+[data-construct="built"] [class*="bg-clip-text"] {
+  opacity: 1 !important;
+}
+
+body.devsys-constructing [data-construct="pending"][data-construct-type="image"],
+body.devsys-constructing [data-construct="pending"] [data-construct-type="image"] {
+  clip-path: inset(0 0 100% 0) !important;
+  opacity: 0 !important;
+}
+
+body.devsys-constructing [data-construct="pending"][data-construct-type="button"]:not(#navbar-cta-btn),
+body.devsys-constructing [data-construct="pending"] [data-construct-type="button"]:not(#navbar-cta-btn) {
+  opacity: 0.14 !important;
+  transform: scale(0.92) !important;
+}
+
+body.devsys-constructing [data-construct="pending"][data-construct-type="glass"],
+body.devsys-constructing [data-construct="pending"] [data-construct-type="glass"] {
+  backdrop-filter: blur(0px) !important;
+  background-color: rgba(12, 16, 28, 0.25) !important;
+  border-color: rgba(56, 189, 248, 0.22) !important;
+}
+
+body.devsys-constructing [data-construct="pending"] svg path {
+  stroke-dashoffset: 1440 !important;
+}
+
+/* Fixed Area for Divs during live construction - strictly protect absolute/fixed positioning */
+[data-construct] {
+  transition: opacity 0.25s ease;
+}
+
+/* Only assign position: relative to normal-flow elements, never overriding absolute or fixed elements */
+[data-construct]:not(.absolute):not(.fixed):not([class*="absolute"]):not([class*="fixed"]) {
+  position: relative;
+}
+
+/* While actively being constructed by an agent - Fixed Area Locked */
+body.devsys-constructing [data-construct="constructing"]:not(#hero-ambient-glow):not(#navbar-glass-panel) {
+  opacity: 1 !important;
+  filter: grayscale(var(--construct-gray, 0%)) saturate(var(--construct-sat, 1)) brightness(var(--construct-bright, 1));
+  outline: 1.5px dashed rgba(56, 189, 248, 0.75) !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.22) !important;
+  z-index: 30 !important;
+}
+
+.cursor-typing-caret-dyn {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.92em;
+  background-color: #a855f7;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.8);
+  margin-left: 2px;
+  vertical-align: -0.08em;
+  animation: typewriterBlink 0.65s infinite;
+  pointer-events: none;
+}
+
+body.devsys-constructing [data-construct="constructing"]:not(.absolute):not(.fixed):not([class*="absolute"]):not([class*="fixed"]) {
+  position: relative !important;
+}
+
+/* Ensure ancestor with pending construct does not dim an active constructing descendant */
+body.devsys-constructing [data-construct="pending"]:has([data-construct="constructing"]) {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Keep pending child targets inside a constructing section in wireframe until their agent builds them */
+body.devsys-constructing [data-construct="constructing"] *:not([data-construct="pending"]):not([data-construct="pending"] *):not(.construct-char) {
+  opacity: 1;
+}
+
+/* Section Wireframe-to-Glass Reveal Phases */
+body.devsys-constructing [data-landmark][data-construct="pending"],
+body.devsys-constructing [data-reveal-phase="wireframe"] {
+  outline: 1px dashed rgba(var(--blueprint-stroke-rgb), 0.38) !important;
+  outline-offset: 2px !important;
+  background-image:
+    linear-gradient(to right, rgba(var(--blueprint-stroke-rgb), 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--blueprint-stroke-rgb), 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+body.devsys-constructing [data-reveal-phase="glass-forming"] {
+  outline: 1.5px solid rgba(var(--blueprint-stroke-rgb), 0.65) !important;
+  outline-offset: 3px !important;
+  box-shadow: inset 0 0 36px rgba(var(--blueprint-stroke-rgb), 0.08), 0 0 28px rgba(var(--blueprint-stroke-rgb), 0.16) !important;
+  transition: outline-color 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+[data-reveal-phase="glass-sealed"] {
+  transition: outline-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+body.devsys-constructing [data-construct="constructing"]:not(#hero-ambient-glow):not(#navbar-glass-panel)::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px dashed rgba(56, 189, 248, 0.5);
+  pointer-events: none;
+  z-index: 25;
+  animation: pulseGlow 1.2s ease-in-out infinite;
+}
+
+/* Dedicated layout protection for navbar header & backdrop panel:
+   Lock both strictly to 4rem (64px) to guarantee it never expands to cover or blur the page */
+#main-navbar-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 4rem !important;
+  max-height: 4rem !important;
+  min-height: 4rem !important;
+  overflow: visible !important;
+}
+
+#navbar-glass-panel {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 4rem !important;
+  max-height: 4rem !important;
+  min-height: 4rem !important;
+  width: 100% !important;
+  pointer-events: none !important;
+  contain: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6) !important;
+  z-index: 0 !important;
+}
+
+#hero-ambient-glow {
+  position: absolute !important;
+  pointer-events: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  z-index: -1 !important;
+}
+
+#intro,
+#hero-main-section {
+  position: relative !important;
+  overflow-x: clip !important;
+  z-index: 10;
+}
+
+/* =========================================================================
+   SWARM NAVBAR AC-VENT / CHEST OPENING MECHANISM
+   ========================================================================= */
+.nav-swarm-surround-left,
+.nav-swarm-surround-right {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+  will-change: transform;
+}
+
+#main-navbar-header[data-swarm-vent="opening"] .nav-swarm-surround-left,
+#main-navbar-header[data-swarm-vent="open"] .nav-swarm-surround-left,
+#main-navbar-header[data-swarm-vent="docking"] .nav-swarm-surround-left {
+  transform: translateX(-16px) !important;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease !important;
+}
+
+#main-navbar-header[data-swarm-vent="opening"] .nav-swarm-surround-right,
+#main-navbar-header[data-swarm-vent="open"] .nav-swarm-surround-right,
+#main-navbar-header[data-swarm-vent="docking"] .nav-swarm-surround-right {
+  transform: translateX(16px) !important;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease !important;
+}
+
+.swarm-vent-chamber {
+  max-height: 0;
+  opacity: 0;
+  transform: scaleY(0.15);
+  transform-origin: top center;
+  transition: max-height 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swarm-vent-door {
+  opacity: 0;
+  transform-origin: top center;
+  transform: perspective(220px) rotateX(0deg) translateY(-2px);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+
+#main-navbar-header[data-swarm-vent="opening"] .swarm-vent-chamber,
+#main-navbar-header[data-swarm-vent="open"] .swarm-vent-chamber,
+#main-navbar-header[data-swarm-vent="docking"] .swarm-vent-chamber {
+  max-height: 16px;
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+#main-navbar-header[data-swarm-vent="opening"] .swarm-vent-door,
+#main-navbar-header[data-swarm-vent="open"] .swarm-vent-door,
+#main-navbar-header[data-swarm-vent="docking"] .swarm-vent-door {
+  opacity: 1;
+  transform: perspective(220px) rotateX(-118deg) translateY(3px);
+}
+
+@media (max-width: 639px) {
+  #main-navbar-header[data-swarm-vent="opening"] .nav-swarm-surround-left,
+  #main-navbar-header[data-swarm-vent="open"] .nav-swarm-surround-left,
+  #main-navbar-header[data-swarm-vent="docking"] .nav-swarm-surround-left,
+  #main-navbar-header[data-swarm-vent="opening"] .nav-swarm-surround-right,
+  #main-navbar-header[data-swarm-vent="open"] .nav-swarm-surround-right,
+  #main-navbar-header[data-swarm-vent="docking"] .nav-swarm-surround-right {
+    transform: none !important;
+  }
+}
+
+/* =========================================================================
+   BLUEPRINT MODE: SCHEMATIC WIREFRAME FILTER
+   ========================================================================= */
+body.blueprint-mode [data-construct]:not(#hero-ambient-glow):not(#navbar-glass-panel) {
+  outline: 1.5px dashed rgba(var(--blueprint-stroke-rgb), var(--blueprint-dash-opacity)) !important;
+  outline-offset: 3px !important;
+  background-image: 
+    linear-gradient(to right, rgba(var(--blueprint-stroke-rgb), var(--blueprint-grid-opacity)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--blueprint-stroke-rgb), var(--blueprint-grid-opacity)) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  box-shadow: inset 0 0 24px rgba(var(--blueprint-stroke-rgb), 0.05) !important;
+}
+
+body.blueprint-mode [data-construct="pending"] {
+  filter: grayscale(85%) contrast(1.1) brightness(0.75) !important;
+  opacity: 0.28 !important;
+}
+
+body.blueprint-mode [data-construct="constructing"]:not(#hero-ambient-glow):not(#navbar-glass-panel) {
+  outline: 2px dashed var(--blueprint-stroke) !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 30px rgba(var(--blueprint-stroke-rgb), 0.35), inset 0 0 20px rgba(var(--blueprint-stroke-rgb), 0.12) !important;
+}
+
+body.blueprint-mode #hero-ambient-glow,
+body.blueprint-mode #navbar-glass-panel {
+  outline: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Micro-vibration: Physical Tool "Locking In" Force Simulation */
+@keyframes lockInMicroVibration {
+  0% { transform: scale(1); filter: brightness(1.3); }
+  20% { transform: translate(-1.8px, 1px) scale(1.004); }
+  40% { transform: translate(1.8px, -1px) scale(0.998); }
+  60% { transform: translate(-0.8px, -0.6px); }
+  80% { transform: translate(0.6px, 0.4px); }
+  100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+}
+
+.element-lock-in-active {
+  animation: lockInMicroVibration 0.24s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+}
+
+/* Once fully constructed or when intro is skipped */
+[data-construct="built"],
+body:not(.devsys-constructing) [data-construct] {
+  opacity: 1 !important;
+  filter: none !important;
+  pointer-events: auto !important;
+}
+
+[data-construct="built"] .construct-char,
+body:not(.devsys-constructing) .construct-char {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-construct="built"] [data-construct-type="image"],
+body:not(.devsys-constructing) [data-construct-type="image"] {
+  clip-path: inset(0 0 0% 0) !important;
+  opacity: 1 !important;
+}
+
+[data-construct="built"] [data-construct-type="button"],
+body:not(.devsys-constructing) [data-construct-type="button"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-construct="built"] [data-construct-type="glass"],
+body:not(.devsys-constructing) [data-construct-type="glass"] {
+  backdrop-filter: blur(20px) !important;
+}
+
+[data-construct="built"] svg path,
+body:not(.devsys-constructing) svg path {
+  stroke-dashoffset: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .element-lock-in-active,
+  .construction-wireframe-active::after,
+  .construction-solder-point,
+  .construction-finisher-seal,
+  .cursor-typing-caret,
+  .cursor-typing-caret-dyn,
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  .construct-char,
+  [data-construct],
+  body.devsys-constructing [data-construct="pending"] {
+    transition-duration: 0.01ms !important;
+  }
 }
