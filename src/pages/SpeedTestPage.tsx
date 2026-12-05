@@ -1140,7 +1140,7 @@ Tested at: ${new Date(latestResult.timestamp).toLocaleString()}`;
                   : phase === 'upload'
                     ? 'bg-gradient-to-b from-[#c084fc] via-[#e9d8fd] to-[#f5d0fe]'
                   : phase === 'complete'
-                    ? 'bg-gradient-to-b from-[#10b981] via-[#34d399] to-[#bbfu9b]'
+                    ? 'bg-gradient-to-b from-[#10b981] via-[#34d399] to-[#a7f3d0]'
                   : 'bg-neutral-600'
                 }`}
                 style={{ width: `${Math.min(100, Math.max(4, Math.round(phaseProgress * 100)))}%` }}
