@@ -12,18 +12,6 @@ import { SpeedTestServer, SpeedTestResult } from '../types';
 
 export const SPEED_TEST_SERVERS: SpeedTestServer[] = [
   {
-    id: 'app-direct',
-    name: 'Direct App Edge (Same-Origin)',
-    sponsor: 'Portfolio Cloud Runtime · Low-Overhead Node',
-    location: 'Direct Server Link',
-    country: 'LOCAL',
-    flag: '⚡',
-    pingUrl: '/api/speedtest/ping',
-    downloadUrl: '/api/speedtest/download',
-    uploadUrl: '/api/speedtest/upload',
-    distanceKm: 1,
-  },
-  {
     id: 'cf-mumbai',
     name: 'Cloudflare Anycast (IN-BOM)',
     sponsor: 'Cloudflare Global Edge Network',
@@ -34,6 +22,18 @@ export const SPEED_TEST_SERVERS: SpeedTestServer[] = [
     downloadUrl: 'https://speed.cloudflare.com/__down',
     uploadUrl: 'https://speed.cloudflare.com/__up',
     distanceKm: 240,
+  },
+  {
+    id: 'app-direct',
+    name: 'Direct App Edge (Same-Origin)',
+    sponsor: 'Portfolio Cloud Runtime · Low-Overhead Node',
+    location: 'Direct Server Link',
+    country: 'LOCAL',
+    flag: '⚡',
+    pingUrl: '/api/speedtest/ping',
+    downloadUrl: '/api/speedtest/download',
+    uploadUrl: '/api/speedtest/upload',
+    distanceKm: 1,
   },
   {
     id: 'cf-singapore',
