@@ -269,19 +269,27 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <>
                   <div
                     id="contact-discord-verify-bar"
-                    className="mb-5 p-3.5 rounded-xl bg-[#08080c] border border-[#5865F2]/30 flex flex-wrap items-center justify-between gap-3"
+                    className="mb-5 p-4 rounded-xl bg-gradient-to-r from-[#08080c] to-[#0d0d14] border border-[#5865F2]/20 flex flex-wrap items-center justify-between gap-3 relative overflow-hidden"
                   >
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#5865F2]/5 via-transparent to-transparent" />
                     {discordUser ? (
                       <>
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <img
-                            src={discordUser.avatarUrl}
-                            alt={discordUser.username}
-                            className="w-7 h-7 rounded-full border border-[#5865F2]/50 object-cover shrink-0"
-                          />
+                        <div className="flex items-center gap-3 min-w-0 relative z-10">
+                          <div className="relative shrink-0">
+                            <img
+                              src={discordUser.avatarUrl}
+                              alt={discordUser.username}
+                              className="w-8 h-8 rounded-full border-2 border-[#5865F2]/60 object-cover shadow-[0_0_12px_rgba(88,101,242,0.3)]"
+                            />
+                            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#5865F2] border-2 border-[#08080c]" />
+                          </div>
                           <div className="min-w-0">
-                            <div className="font-mono text-xs text-white truncate">
-                              Connected via Discord: <span className="text-[#818cf8]">@{discordUser.username}</span>
+                            <div className="font-mono text-xs text-[#94a3b8] uppercase tracking-wider mb-0.5">
+                              Discord Verified
+                            </div>
+                            <div className="font-mono text-sm text-white truncate flex items-center gap-1.5">
+                              <span className="material-symbols-outlined text-[14px] text-[#5865F2]">verified</span>
+                              <span className="text-[#818cf8]">@{discordUser.username}</span>
                             </div>
                           </div>
                         </div>
@@ -296,23 +304,30 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                             }
                             onShowToast('Populated brief fields from Discord profile');
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-[#5865F2]/20 hover:bg-[#5865F2]/30 border border-[#5865F2]/40 font-mono text-[11px] text-white cursor-pointer transition-colors shrink-0"
+                          className="px-4 py-1.5 rounded-lg bg-[#5865F2]/15 hover:bg-[#5865F2]/25 border border-[#5865F2]/40 font-mono text-[11px] text-white cursor-pointer transition-all shrink-0 relative z-10 hover:shadow-[0_0_15px_rgba(88,101,242,0.2)]"
                         >
+                          <span className="material-symbols-outlined text-[13px] mr-1.5">person_add</span>
                           Use Discord Profile
                         </button>
                       </>
                     ) : (
                       <>
-                        <span className="font-mono text-xs text-[#94a3b8]">
-                          Want to verify your Discord handle with your brief?
-                        </span>
+                        <div className="flex items-center gap-2.5 relative z-10">
+                          <span className="w-6 h-6 rounded-full bg-[#5865F2]/15 border border-[#5865F2]/30 flex items-center justify-center shrink-0">
+                            <span className="material-symbols-outlined text-[18px] text-[#5865F2]">badge</span>
+                          </span>
+                          <span className="font-mono text-xs text-[#94a3b8] hidden sm:inline">
+                            Verify your Discord handle to auto-fill the brief
+                          </span>
+                        </div>
                         <button
                           id="contact-discord-signin-btn"
                           type="button"
                           onClick={() => setIsDiscordModalOpen(true)}
-                          className="px-3 py-1.5 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white font-mono text-[11px] font-semibold cursor-pointer transition-colors shrink-0"
+                          className="px-4 py-1.5 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white font-mono text-[11px] font-semibold cursor-pointer transition-all shrink-0 relative z-10 shadow-[0_0_15px_rgba(88,101,242,0.3)] hover:shadow-[0_0_25px_rgba(88,101,242,0.5)] flex items-center gap-2"
                         >
-                          Sign In with Discord
+                          <span className="material-symbols-outlined text-[14px]">login</span>
+                          <span>Sign In with Discord</span>
                         </button>
                       </>
                     )}
