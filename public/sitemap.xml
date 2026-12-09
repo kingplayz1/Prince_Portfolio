@@ -27,7 +27,7 @@
     <loc>https://princeportfolio-blush.vercel.app/#about</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <!-- Speed Test Suite (hash-based SPA route) -->
   <url>
@@ -63,5 +63,12 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <!-- Blog / Articles (static informational pages) -->
+  <url>
+    <loc>https://princeportfolio-blush.vercel.app/blog</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
