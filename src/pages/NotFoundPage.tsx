@@ -8,6 +8,15 @@ interface NotFoundPageProps {
 export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   onNavigate,
 }) => {
+  // SEO for 404 Page
+  useSEO({
+    ...pageSEO.home,
+    title: 'Page Not Found',
+    description: 'The page you requested could not be found. Return to the homepage or explore our portfolio sections.',
+    noindex: true,
+    nofollow: true,
+  });
+
   return (
     <div className="w-full bg-[#0e0e0e] min-h-screen text-[#e5e2e1] pb-24 relative overflow-hidden">
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-[#c4c0ff]/10 blur-[130px] pointer-events-none rounded-full animate-glow" />

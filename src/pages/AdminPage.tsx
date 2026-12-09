@@ -164,6 +164,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     disconnectDiscord,
   } = useSiteContent();
 
+  // SEO for Admin Page
+  useSEO(pageSEO.admin);
+
   const [section, setSection] = useState<WorkspaceSectionId>('overview');
   const [analyticsRange, setAnalyticsRange] = useState<'7d' | '30d'>('7d');
   const [showLivePreview, setShowLivePreview] = useState(true);

@@ -42,6 +42,9 @@ export const SpeedTestPage: React.FC<SpeedTestPageProps> = ({
 }) => {
   const { content } = useSiteContent();
   const { speedTestPage } = content;
+
+  // SEO for Speed Test Page
+  useSEO(pageSEO.speedtest);
   // Container ref for GSAP Timeline & Staggered Reveal
   const pageContainerRef = useRef<HTMLDivElement | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);

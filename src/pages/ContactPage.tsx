@@ -14,6 +14,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const { content, addInquiry, discordUser, setIsDiscordModalOpen } = useSiteContent();
   const { contactPage } = content;
 
+  // SEO for Contact Page
+  useSEO(pageSEO.contact);
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [scope, setScope] = useState('game');

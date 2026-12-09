@@ -17,6 +17,9 @@ export const CreativePage: React.FC<CreativePageProps> = ({
   const { content } = useSiteContent();
   const { creativePage, videos } = content;
 
+  // SEO for Creative Page
+  useSEO(pageSEO.creative);
+
   // Showreel Player State
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);

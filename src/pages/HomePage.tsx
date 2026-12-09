@@ -6,6 +6,7 @@ import { CoreDisciplineCard } from '../types/siteContent';
 import { StickySectionLabel } from '../components/StickySectionLabel';
 import { OpenSourceGitHubPanel } from '../components/OpenSourceGitHubPanel';
 import { useSiteContent } from '../context/SiteContentContext';
+import { useSEO, pageSEO } from '../hooks/useSEO';
 
 interface HomePageProps {
   onNavigate: (page: NavPage) => void;
@@ -28,6 +29,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { content } = useSiteContent();
   const { home, projects, videos } = content;
+
+  // SEO for Home Page
+  useSEO(pageSEO.home);
 
   // Dual-focus persona switcher in hero: 'systems' vs 'creative'
   const [heroPersona, setHeroPersona] = useState<'systems' | 'creative'>('systems');

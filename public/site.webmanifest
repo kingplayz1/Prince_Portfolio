@@ -1,13 +1,21 @@
 {
-  "name": "Prince Bhakta — Developer · Creative Editor · Builder",
+  "name": "Prince Bhakta Portfolio",
   "short_name": "Prince Bhakta",
-  "description": "Portfolio of Prince Bhakta (Kingplayz/Kingplayz008) — Systems Engineer & Creative Editor",
+  "description": "Portfolio and production systems archive of Prince Bhakta (KingPlayz). Low-latency multiplayer engines, real-time audio bot orchestration, full-stack web applications, and cinematic visual direction.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0e0e0e",
-  "theme_color": "#6c63ff",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
   "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-US",
   "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
@@ -21,29 +29,53 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["portfolio", "developer", "creative", "technology"],
-  "screenshots": [],
   "shortcuts": [
     {
-      "name": "Work Projects",
+      "name": "Work Portfolio",
       "short_name": "Work",
-      "description": "View engineering projects",
+      "description": "View selected production systems and projects",
       "url": "/#work",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
     },
     {
-      "name": "Creative Work",
+      "name": "Creative Studio",
       "short_name": "Creative",
-      "description": "View video & motion projects",
+      "description": "Explore video production and cinematic work",
       "url": "/#creative",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
     },
     {
-      "name": "About Me",
+      "name": "About Prince",
       "short_name": "About",
-      "description": "Learn more about Prince Bhakta",
+      "description": "Learn about Prince Bhakta's background and expertise",
       "url": "/#about",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Network Speed Test",
+      "short_name": "Speed Test",
+      "description": "Test your network performance with multi-threaded download/upload",
+      "url": "/#speedtest",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Contact Prince",
+      "short_name": "Contact",
+      "description": "Get in touch for collaboration or inquiries",
+      "url": "/#contact",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
     }
-  ]
+  ],
+  "categories": ["developer", "portfolio", "technology", "engineering"],
+  "screenshots": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Prince Bhakta Portfolio Homepage"
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
 }

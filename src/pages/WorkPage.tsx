@@ -66,6 +66,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({
   const { content } = useSiteContent();
   const { workPage, projects } = content;
 
+  // SEO for Work Page
+  useSEO(pageSEO.work);
+
   const [activeFilter, setActiveFilter] = useState<'all' | 'game' | 'web' | 'backend'>('all');
   const [activeWorkSection, setActiveWorkSection] = useState<'systems' | 'visualizer' | 'stats' | 'progress' | 'timeline' | 'all'>('all');
   const [focusedVisualizerProject, setFocusedVisualizerProject] = useState<string>(projects[0]?.id || 'kingpanel');

@@ -10,6 +10,9 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
 }) => {
   const lastUpdated = 'October 21, 2026';
 
+  // SEO for Privacy Policy Page
+  useSEO(pageSEO.privacy);
+
   return (
     <div className="w-full bg-[#0e0e0e] min-h-screen text-[#e5e2e1] pb-24 relative overflow-hidden">
       {/* Ambient background glow */}

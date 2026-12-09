@@ -15,6 +15,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   const { content } = useSiteContent();
   const { aboutPage, milestones, rigTools } = content;
 
+  // SEO for About Page
+  useSEO(pageSEO.about);
+
   // Dual discipline state
   const [activeDiscipline, setActiveDiscipline] = useState<'dev' | 'edit'>('dev');
 

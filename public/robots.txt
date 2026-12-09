@@ -1,7 +1,90 @@
 # Robots.txt for Prince Bhakta (KingPlayz) Portfolio
+# https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt
+
 User-agent: *
 Allow: /
+
+# Disallow admin and API paths (no public content)
+Disallow: /admin
+Disallow: /api/
+
+# Disallow build artifacts and internal files
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /*.map
+Disallow: /*.log
+Disallow: /dist/
 
 # Host & Sitemap
 Host: https://princeportfolio-blush.vercel.app
 Sitemap: https://princeportfolio-blush.vercel.app/sitemap.xml
+
+# Crawl optimization
+Crawl-delay: 10
+
+# Specific rules for major crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: Slurp
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: YandexBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Crawl-delay: 10
+
+# AI crawlers (optional - allow for training if desired)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/

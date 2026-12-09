@@ -14,10 +14,13 @@
 
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#08080a" />
 
     <!-- Google Search Console Verification -->
     <link rel="alternate" hreflang="en" href="https://princeportfolio-blush.vercel.app/googlec7ddfc15275a4757.html" />
+    <link rel="alternate" hreflang="x-default" href="https://princeportfolio-blush.vercel.app/" />
 
     <!-- OpenGraph Social Cards -->
     <meta property="og:site_name" content="Prince Bhakta Portfolio Archive" />
@@ -25,20 +28,32 @@
     <meta property="og:url" content="https://princeportfolio-blush.vercel.app/" />
     <meta property="og:title" content="Prince Bhakta (KingPlayz) — Systems Engineer &amp; Creative Technologist" />
     <meta property="og:description" content="Production systems archive: FiveM 128-tick multiplayer architectures, high-concurrency audio bots, full-stack web portals, and cinematic creative direction." />
-    <meta property="og:image" content="https://princeportfolio-blush.vercel.app/favicon.svg" />
+    <meta property="og:image" content="https://princeportfolio-blush.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@KINGPLAYZ008" />
     <meta name="twitter:creator" content="@KINGPLAYZ008" />
     <meta name="twitter:title" content="Prince Bhakta (KingPlayz) — Systems Engineer &amp; Creative Technologist" />
     <meta name="twitter:description" content="Explore real-time multiplayer systems, audio bots, web portals, and video engineering by Prince Bhakta." />
-    <meta name="twitter:image" content="https://princeportfolio-blush.vercel.app/favicon.svg" />
+    <meta name="twitter:image" content="https://princeportfolio-blush.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Prince Bhakta Portfolio - Systems Engineer & Creative Technologist" />
 
     <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+    <!-- DNS Prefetch for External Services -->
+    <link rel="dns-prefetch" href="https://discord.com" />
+    <link rel="dns-prefetch" href="https://api.github.com" />
+    <link rel="dns-prefetch" href="https://cdn.discordapp.com" />
+    <link rel="dns-prefetch" href="https://resend.com" />
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -53,10 +68,30 @@
           "jobTitle": "Systems Engineer & Creative Director",
           "description": "Specialized in high-frequency multiplayer game systems, real-time distributed bots, and cinematic visual narratives.",
           "url": "https://princeportfolio-blush.vercel.app/",
+          "image": "https://princeportfolio-blush.vercel.app/og-image.png",
           "sameAs": [
             "https://github.com/kingplayz1",
-            "https://youtube.com/@KINGPLAYZ008"
-          ]
+            "https://youtube.com/@KINGPLAYZ008",
+            "https://discord.gg/princebhakta"
+          ],
+          "knowsAbout": [
+            "FiveM Development",
+            "Lua Programming",
+            "TypeScript",
+            "React",
+            "Node.js",
+            "Discord Bot Development",
+            "Lavalink",
+            "Real-time Systems",
+            "Game Server Architecture",
+            "Video Production",
+            "DaVinci Resolve",
+            "WebGL"
+          ],
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Prince Bhakta Portfolio"
+          }
         },
         {
           "@type": "WebSite",
@@ -65,14 +100,177 @@
           "name": "Prince Bhakta — Systems Engineer Portfolio",
           "publisher": {
             "@id": "https://princeportfolio-blush.vercel.app/#person"
-          }
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://princeportfolio-blush.vercel.app/#work?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://princeportfolio-blush.vercel.app/#webpage",
+          "url": "https://princeportfolio-blush.vercel.app/",
+          "name": "Prince Bhakta (KingPlayz) — Systems Engineer & Creative Technologist",
+          "description": "Portfolio and production systems archive of Prince Bhakta (KingPlayz). Low-latency multiplayer engines (FiveM 128-tick), real-time audio bot orchestration, full-stack web applications, and cinematic visual direction.",
+          "isPartOf": {
+            "@id": "https://princeportfolio-blush.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://princeportfolio-blush.vercel.app/#person"
+          },
+          "mainEntity": {
+            "@id": "https://princeportfolio-blush.vercel.app/#person"
+          },
+          "datePublished": "2023-01-01",
+          "dateModified": "2026-12-09",
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": "https://princeportfolio-blush.vercel.app/#work"
+            },
+            {
+              "@type": "ReadAction",
+              "target": "https://princeportfolio-blush.vercel.app/#creative"
+            },
+            {
+              "@type": "ReadAction",
+              "target": "https://princeportfolio-blush.vercel.app/#about"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://princeportfolio-blush.vercel.app/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://princeportfolio-blush.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "https://princeportfolio-blush.vercel.app/#work"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Creative",
+              "item": "https://princeportfolio-blush.vercel.app/#creative"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "About",
+              "item": "https://princeportfolio-blush.vercel.app/#about"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Speed Test",
+              "item": "https://princeportfolio-blush.vercel.app/#speedtest"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Contact",
+              "item": "https://princeportfolio-blush.vercel.app/#contact"
+            }
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://princeportfolio-blush.vercel.app/#project-list",
+          "name": "Prince Bhakta Portfolio Projects",
+          "description": "Collection of 19 production systems across Game Systems, Web & UI, and Backend & Bots categories.",
+          "numberOfItems": 19,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "FiveM 128-Tick Multiplayer Engine",
+                "applicationCategory": "Game",
+                "operatingSystem": "Linux",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "0",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock"
+                },
+                "description": "High-frequency multiplayer game server architecture achieving 128 tick rate with sub-5ms latency."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Lavalink Audio Bot Cluster",
+                "applicationCategory": "Multimedia",
+                "operatingSystem": "Linux",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "0",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock"
+                },
+                "description": "Distributed Lavalink cluster orchestrating 500+ concurrent audio streams with auto-scaling."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Discord Bot Framework",
+                "applicationCategory": "Communication",
+                "operatingSystem": "Cross-platform",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "0",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock"
+                },
+                "description": "Modular Discord bot framework with TypeScript, supporting 100k+ guilds."
+              }
+            }
+          ]
         }
       ]
     }
     </script>
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" as="image" href="/og-image.png" />
+    <link rel="preload" as="script" href="/src/main.tsx" />
   </head>
   <body class="bg-[#08080a] text-neutral-100 antialiased selection:bg-[#818cf8] selection:text-white min-h-screen devsys-constructing">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Performance Monitoring -->
+    <script>
+      // Web Vitals Collection
+      if (typeof window !== 'undefined') {
+        // LCP, FID, CLS reporting would be sent to analytics endpoint
+        window.addEventListener('load', () => {
+          const perfData = performance.timing;
+          const loadTime = perfData.loadEventEnd - perfData.navigationStart;
+          if (loadTime > 0) {
+            console.log('[Perf] Page load:', loadTime, 'ms');
+          }
+        });
+      }
+    </script>
   </body>
 </html>
